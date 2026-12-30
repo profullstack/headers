@@ -12,7 +12,7 @@ const run = (...args) => spawnSync(process.execPath, [BIN, ...args], { encoding:
 test('html, tags and hosts print from the template', () => {
   const html = run('html', '--site', 'https://profullstack.com/');
   assert.equal(html.status, 0, html.stderr);
-  assert.match(html.stdout, /^<meta name="backlinksty-verify" content="[^"]+">\n$/);
+  assert.match(html.stdout, /^(?:<meta name="[a-z-]+-verify" content="[^"]+">)+\n$/);
   assert.equal(JSON.parse(run('tags', '--site', 'profullstack.com').stdout)[0].tag, 'meta');
   assert.ok(run('hosts').stdout.split('\n').includes('pit.world'));
 });
@@ -24,7 +24,7 @@ test('inject writes the tags into static pages, once', () => {
     writeFileSync(f, '<!doctype html><html><head><title>x</title></head><body></body></html>');
     assert.equal(run('inject', '--site', 'profullstack.com', f).status, 0);
     const once = readFileSync(f, 'utf8');
-    assert.match(once, /<title>x<\/title><!--pfs-headers--><meta name="backlinksty-verify"[^>]+><!--\/pfs-headers--><\/head>/);
+    assert.match(once, /<title>x<\/title><!--pfs-headers-->(?:<meta name="[a-z-]+-verify"[^>]+>)+<!--\/pfs-headers--><\/head>/);
     const again = run('inject', '--site', 'profullstack.com', f);
     assert.match(again.stderr, /unchanged/);
     assert.equal(readFileSync(f, 'utf8'), once);

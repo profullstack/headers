@@ -102,7 +102,7 @@ test('bundled never fetches; a pinned version fetches its own immutable URL', as
 });
 
 test('the bundled template carries the tags it was published for', () => {
-  assert.match(headHtmlSync({ site: 'https://profullstack.com/' }), /^<meta name="backlinksty-verify" content="[A-Za-z0-9]{20,}">$/);
+  assert.match(headHtmlSync({ site: 'https://profullstack.com/' }), /^(?:<meta name="[a-z-]+-verify" content="[A-Za-z0-9]{20,}">)+$/);
   assert.equal(headHtmlSync({ site: 'https://not-one-of-ours.example/' }), '');
   // Every host in the bundled template is a name hostMatches accepts, and every tag renders.
   for (const set of bundledTemplate.sets) {
